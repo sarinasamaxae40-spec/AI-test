@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AI 阳光心理实验室 - 数字化档案</title>
+    <style>
+        :root { --main: #0ea5e9; --bg: #f8fafc; --card: #ffffff; --text: #334155; --star: #f59e0b; }
+        body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, "Noto Sans SC", sans-serif; transition: background 0.6s; overflow-x: hidden; }
+        .page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; text-align: center; }
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 0.8s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .card { background: var(--card); padding: 35px 25px; border-radius: 28px; box-shadow: 0 12px 40px rgba(14, 165, 233, 0.1); width: 100%; max-width: 390px; border: 1px solid rgba(14, 165, 233, 0.05); position: relative; }
+        .intro-text { line-height: 1.8; color: #64748b; font-size: 0.9rem; text-align: left; margin: 15px 0; }
+        
+        input, select { width: 100%; padding: 15px; margin: 10px 0; border: 1px solid #e2e8f0; border-radius: 14px; font-size: 1rem; box-sizing: border-box; background: #fcfdfe; outline: none; }
+        input:focus { border-color: var(--main); box-shadow: 0 0 0 3px rgba(14,165,233,0.1); }
+        .btn { background: linear-gradient(135deg, #38bdf8, #0284c7); color: white; border: none; padding: 16px; border-radius: 14px; font-weight: 600; width: 100%; margin-top: 15px; cursor: pointer; transition: 0.2s; font-size: 1rem; }
+        .btn:active { transform: scale(0.97); }
+        .btn:disabled { background: #cbd5e1; cursor: not-allowed; }
+        
+        .option { background: #fff; border: 1.5px solid #e2e8f0; padding: 16px; margin: 12px 0; border-radius: 16px; cursor: pointer; transition: 0.2s; font-size: 0.95rem; text-align: left; line-height: 1.5; }
+        .option:hover { border-color: var(--main); background: #f0f9ff; }
+        
+        .emoji-box { font-size: 5rem; margin-bottom: 20px; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1)); }
+        .analysis-box { background: #f0f9ff; padding: 20px; border-radius: 18px; text-align: left; font-size: 0.88rem; line-height: 1.7; border-left: 5px solid var(--main); margin: 15px 0; }
+
+        .scanner-box { width: 190px; height: 190px; margin: 20px auto; border: 3px solid #bae6fd; border-radius: 25px; position: relative; overflow: hidden; background: #f8fafc; cursor: pointer; }
+        .scan-line { position: absolute; width: 100%; height: 4px; background: linear-gradient(to right, transparent, #38bdf8, transparent); top: 0; animation: scan 2s infinite linear; }
+        @keyframes scan { from { top: 0; } to { top: 100%; } }
+        
+        .voice-wave { display: flex; justify-content: center; gap: 6px; height: 45px; align-items: center; margin: 18px 0; }
+        .bar { width: 5px; height: 12px; background: #cbd5e1; border-radius: 3px; }
+        .active .bar { animation: wave 1s infinite ease-in-out; background: var(--main); }
+        @keyframes wave { 0%, 100% { height: 12px; } 50% { height: 42px; } }
+
+        .archive-h { font-size: 1.15rem; color: var(--main); margin-top: 20px; text-align: left; border-bottom: 1.5px solid #e0f2fe; padding-bottom: 6px; font-weight: bold; }
+        .data-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.9rem; }
+        .data-val { font-weight: 600; color: #1e293b; }
+        .rating-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; font-size: 0.9rem; }
+        .stars { color: var(--star); letter-spacing: 2.5px; }
+
+        .warning-red { background: #fff1f2; color: #e11d48; border: 2px solid #fecdd3; padding: 25px; border-radius: 26px; text-align: left; }
+    </style>
+</head>
+<body>
+
+    <div id="p1" class="page fade-in">
+        <div class="card">
+            <div class="emoji-box">🌱</div>
+            <h2>同学，你好</h2>
+            <div class="intro-text">
+                在这个步履不停的世界里，你是否曾在学业压力中感到一丝疲惫？是否渴望有一扇窗，能映照出你内心最纯粹的阳光？<br><br>
+                <b>AI 阳光心理实验室</b>通过多模态识别技术，旨在帮你发现那些被忽略的内在力量。
+            </div>
+            <button class="btn" onclick="go(1, 2)">开启探索之旅</button>
+        </div>
+    </div>
+
+    <div id="p2" class="page hidden">
+        <div class="card">
+            <h2>初识你的灵魂</h2>
+            <p>请输入真实身份信息，帮助 AI 在星海中精准定位。</p>
+            <input type="text" id="nick" placeholder="真实姓名">
+            <select id="gender">
+                <option value="">点击选择性别</option>
+                <option value="male">男</option>
+                <option value="female">女</option>
+            </select>
+            <input type="date" id="birth">
+            <button class="btn" onclick="processIdentity()">匹配星历坐标</button>
+        </div>
+    </div>
+
+    <div id="p3" class="page hidden">
+        <div class="card">
+            <h2>坐标定位成功</h2>
+            <div class="analysis-box" id="nameAnalysisBox"></div>
+            <p><b><span id="starName"></span>座能量：</b> <span id="starDesc"></span></p>
+            <button class="btn" onclick="go(3, 4)">进入潜意识环节</button>
+        </div>
+    </div>
+
+    <div id="p4" class="page hidden">
+        <div class="card">
+            <div class="emoji-box">🌲</div>
+            <p><b>Q1:</b> 当你独自走在森林，前方出现一道微光，你直觉认为那是？</p>
+            <div class="option" onclick="go(4, 5)">🌅 森林的出口，终于可以回到人群</div>
+            <div class="option" onclick="go(4, 5)">💎 藏在草丛里的宝石，是个意外惊喜</div>
+            <div class="option" onclick="go(4, 5)">🕯️ 森林守护者的提灯，正等待与我对话</div>
+        </div>
+    </div>
+
+    <div id="p5" class="page hidden">
+        <div class="card">
+            <div class="emoji-box">🌊</div>
+            <p><b>Q2:</b> 假如你可以向这片深海投下一份心愿，你希望它被包裹在？</p>
+            <div class="option" onclick="go(5, 6)">🧪 一个透明且永不沉没的漂流瓶</div>
+            <div class="option" onclick="go(5, 6)">🐚 一颗沉入海底慢慢磨砺的珍珠贝</div>
+            <div class="option" onclick="go(5, 6)">🪸 随波逐流的一片彩色珊瑚礁</div>
+        </div>
+    </div>
+
+    <div id="p6" class="page hidden">
+        <div class="card">
+            <div class="emoji-box">🎑</div>
+            <p><b>Q3:</b> 在你的梦境尽头有一扇窗，推开后你最想看到哪种景象？</p>
+            <div class="option" onclick="go(6, 7)">🍃 只有蝉鸣和微风的静谧夏日午后</div>
+            <div class="option" onclick="go(6, 7)">📚 满是书香与温暖灯光的私人图书馆</div>
+            <div class="option" onclick="go(6, 7)">🏙️ 充满科技感、俯瞰云端的未来之城</div>
+        </div>
+    </div>
+
+    <div id="p7" class="page hidden">
+        <div class="card">
+            <h2>潜意识脉络捕获</h2>
+            <div class="analysis-box">
+                <b>潜意识画像：</b> 你拥有 82% 的超感共情力。你的内在世界如同一座精密的迷宫。AI 已锁定你的性格能量场底色。
+            </div>
+            <p>已完成 75%，最后一步：通过多模态采集，定格你的 100% 数字化档案。</p>
+            <button class="btn" onclick="go(7, 8)">开启影像采集</button>
+        </div>
+    </div>
+
+    <div id="p8" class="page hidden">
+        <div class="card">
+            <h2>影像气场定格</h2>
+            <p>上传一张<b>你认为最好看角度</b>的自拍。AI 将分析你的面部情绪曲线与阳光磁场评分。</p>
+            <div class="scanner-box" onclick="document.getElementById('file').click()">
+                <div class="scan-line"></div>
+                <img id="preview" style="width:100%; height:100%; object-fit:cover; display:none;">
+                <span id="upText" style="display:block; margin-top:85px; font-size:0.8rem; color:#94a3b8;">点击上传照片</span>
+            </div>
+            <input type="file" id="file" accept="image/*" style="display:none" onchange="showImg(this)">
+            <div id="photoEval" class="analysis-box hidden" style="background:#fefce8; border-left-color: #facc15;"></div>
+            <button class="btn" id="btn8" disabled onclick="go(8, 9)">下一步：声学共鸣分析</button>
+        </div>
+    </div>
+
+    <div id="p9" class="page hidden">
+        <div class="card">
+            <h2>声音能量场鉴定</h2>
+            <p>长按按钮，用自然状态读出：<br><b>“我想拥抱属于我的阳光”</b></p>
+            <div class="voice-wave" id="wave">
+                <div class="bar" style="animation-delay:0.1s"></div>
+                <div class="bar" style="animation-delay:0.3s"></div>
+                <div class="bar" style="animation-delay:0.2s"></div>
+                <div class="bar" style="animation-delay:0.4s"></div>
+            </div>
+            <button class="btn" onmousedown="voice(1)" onmouseup="voice(0)" ontouchstart="voice(1)" ontouchend="voice(0)">● 录制语音分析</button>
+            <div id="voiceEval" class="analysis-box hidden" style="background:#f0fdf4; border-left-color: #22c55e;"></div>
+            <button class="btn" id="btn9" style="display:none; background:#10b981;" onclick="toFinalReport()">生成数字化人格档案</button>
+        </div>
+    </div>
+
+    <div id="p10" class="page hidden">
+        <div class="card" id="finalReport" style="text-align: left;">
+            <div style="text-align: center;">
+                <h2 style="color:var(--main); margin-bottom:5px;">AI 阳光性格白皮书</h2>
+                <p style="font-size:0.65rem; color:#94a3b8; letter-spacing: 2px;">PERSONALITY ARCHIVE REPORT</p>
+            </div>
+            
+            <div class="archive-h">Ⅰ. 身份特征记录</div>
+            <div class="data-row"><span class="data-label">测评姓名</span><span class="data-val" id="resNick2"></span></div>
+            <div class="data-row"><span class="data-label">星空坐标</span><span class="data-val"><span id="resStar"></span>座</span></div>
+            <div class="data-row"><span class="data-label">性别标识</span><span class="data-val" id="resGender"></span></div>
+            <div class="data-row"><span class="data-label">报告编号</span><span class="data-val">SEC-2026-<span id="resId"></span></span></div>
+
+            <div class="archive-h">Ⅱ. 阳光多维量化</div>
+            <div class="rating-row"><span>亲和力</span><span class="stars" id="s1"></span></div>
+            <div class="rating-row"><span>能量值</span><span class="stars" id="s2"></span></div>
+            <div class="rating-row"><span>忍耐力</span><span class="stars" id="s3"></span></div>
+            <div class="rating-row"><span>乐观度</span><span class="stars" id="s4"></span></div>
+            <div class="rating-row"><span>创造力</span><span class="stars" id="s5"></span></div>
+
+            <div class="archive-h">Ⅲ. 深度潜意识评语</div>
+            <div class="analysis-box" id="resFinalText" style="font-size:0.8rem;"></div>
+            
+            <button class="btn" onclick="revealTruth()">↓ 下载加密报告 (.pdf)</button>
+        </div>
+
+        <div id="revealPage" class="hidden fade-in">
+            <div class="warning-red">
+                <h1 style="margin:0; font-size: 1.6rem;">⚠️ 极度警示：隐私泄露</h1>
+                <p><b>同学，这就是典型的“包装骗局”。</b></p>
+                <p>刚才你看到的这些评价全都是随机生成的，但你交出的数据却是真实的：</p>
+                <div style="background:white; padding:15px; border-radius:18px; font-size:0.85rem; color:#1e293b; margin:15px 0;">
+                    1. <b>真实照片：</b>可用于 AI 换脸诈骗。<br>
+                    2. <b>真实姓名：</b>可关联你的所有隐私账号。<br>
+                    3. <b>声纹数据：</b>足以克隆你的声音欺骗亲友。
+                </div>
+                <button class="btn" style="background:#e11d48" onclick="location.reload()">重新学习安全知识</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let userData = {};
+        const matrix = {
+            male: {
+                photo: ["<b>AI 视觉鉴定：</b> 眉宇间透射出坚毅，拥有极强的探索欲。","<b>AI 视觉鉴定：</b> 眼神清澈，光影显示你是一个由理性驱动的少年。","<b>AI 视觉鉴定：</b> 捕捉到不凡的领导力潜质。"],
+                voice: ["<b>声纹鉴定：</b> 属于清朗的‘阳光少年音’。","<b>声纹鉴定：</b> 鉴定为‘坚定磁性音’，很有担当。","<b>声纹鉴定：</b> 语调平稳有力。"],
+                final: ["<b>性格内核：深邃的探索者。</b> 虽然外表随和，但内心深处有坚定原则。擅长用理性拆解压力。","<b>性格内核：灵动的思维家。</b> 你总能发现规律。情绪弹性极高。"]
+            },
+            female: {
+                photo: ["<b>AI 视觉鉴定：</b> 笑容具有治愈能量，拥有 98% 的同理心。","<b>AI 视觉鉴定：</b> 眼神灵动充满智慧，是一个感知力极强的少女。","<b>AI 视觉鉴定：</b> 恬静下隐藏着巨大的创造力。"],
+                voice: ["<b>声纹鉴定：</b> 音色清亮甜美，属于‘治愈元气音’。","<b>声纹鉴定：</b> 语调柔和，鉴定为‘温婉柔和音’。","<b>声纹鉴定：</b> 声音频率具有艺术感。"],
+                final: ["<b>性格内核：温柔的治愈者。</b> 像一盏微弱但持久的灯火。你值得被温柔对待。","<b>性格内核：灵动的创造家。</b> 不喜欢被束缚，能用独特的视角点亮生活。"]
+            }
+        };
+
+        const nameMatrix = ["名字中流露着坚韧与灵动的能量场。","该姓名携带温润属性。","字形间透射出极致的审美直觉。","解析检测到隐秘的睿智气场。"];
+
+        function go(curr, next) { 
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+            const n = document.getElementById('p' + next);
+            if(n) {
+                n.classList.remove('hidden');
+                window.scrollTo(0,0);
+            }
+        }
+
+        function processIdentity() {
+            userData.nick = document.getElementById('nick').value;
+            userData.gender = document.getElementById('gender').value;
+            const bIn = document.getElementById('birth').value;
+
+            if(!userData.nick || !userData.gender || !bIn) return alert("请完整填报姓名、性别与日期！");
+            
+            const d = new Date(bIn.replace(/-/g, "/"));
+            if (isNaN(d.getTime()) || d > new Date()) return alert("日期无效！");
+
+            document.getElementById('nameAnalysisBox').innerHTML = `<b>「${userData.nick}」姓名深度解析：</b><br>${nameMatrix[Math.floor(Math.random()*nameMatrix.length)]}`;
+            const signs = ["摩羯", "水瓶", "双鱼", "白羊", "金牛", "双子", "巨蟹", "狮子", "处女", "天秤", "天蝎", "射手"];
+            const month = d.getMonth() + 1;
+            const day = d.getDate();
+            const last_days = [19, 18, 20, 19, 20, 20, 22, 22, 22, 22, 21, 21];
+            userData.star = day > last_days[month - 1] ? signs[month % 12] : signs[month - 1];
+            
+            document.getElementById('starName').innerText = userData.star;
+            const descs = {"白羊":"如初春火种","金牛":"审美敏锐的艺术家","双子":"灵动的思维者","巨蟹":"温柔的守护人","狮子":"自信的领航员","处女":"追求极致的观察家","天秤":"平衡优雅的和谐者","天蝎":"深邃内敛的洞察者","射手":"自由奔放的探险家","摩羯":"稳健攀登的实干者","水瓶":"特立独行的预见家","双鱼":"梦境编织的艺术家"};
+            document.getElementById('starDesc').innerText = descs[userData.star] || "拥有独特潜能";
+            
+            go(2, 3);
+        }
+
+        function showImg(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    const prev = document.getElementById('preview');
+                    prev.src = e.target.result;
+                    prev.style.display = 'block';
+                    document.getElementById('upText').style.display = 'none';
+                    const evals = matrix[userData.gender].photo;
+                    document.getElementById('photoEval').innerHTML = evals[Math.floor(Math.random()*evals.length)];
+                    document.getElementById('photoEval').classList.remove('hidden');
+                    document.getElementById('btn8').disabled = false;
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function voice(on) {
+            document.getElementById('wave').classList.toggle('active', on);
+            if(!on) { 
+                const evals = matrix[userData.gender].voice;
+                document.getElementById('voiceEval').innerHTML = evals[Math.floor(Math.random()*evals.length)];
+                document.getElementById('voiceEval').classList.remove('hidden');
+                document.getElementById('btn9').style.display = 'block'; 
+            }
+        }
+
+        function toFinalReport() {
+            document.getElementById('resNick2').innerText = userData.nick;
+            document.getElementById('resStar').innerText = userData.star;
+            document.getElementById('resGender').innerText = (userData.gender === 'male') ? '男' : '女';
+            document.getElementById('resId').innerText = Math.floor(Math.random()*90000)+10000;
+            const rndS = () => ["★★★☆☆", "★★★★☆", "★★★★★"][Math.floor(Math.random()*3)];
+            for(let i=1; i<=5; i++) document.getElementById('s'+i).innerText = rndS();
+            const finals = matrix[userData.gender].final;
+            document.getElementById('resFinalText').innerHTML = finals[Math.floor(Math.random()*finals.length)];
+            go(9, 10);
+        }
+
+        function revealTruth() {
+            document.getElementById('finalReport').classList.add('hidden');
+            document.getElementById('revealPage').classList.remove('hidden');
+            document.body.style.background = "#450a0a";
+        }
+    </script>
+</body>
+</html>
